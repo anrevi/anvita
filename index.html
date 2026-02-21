@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Anvita's Learning World 🌈</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #87CEEB;
+    --sun: #FFD700;
+    --grass: #7CFC00;
+    --pink: #FF69B4;
+    --purple: #9B59B6;
+    --orange: #FF8C00;
+    --red: #FF4444;
+    --green: #2ECC71;
+    --blue: #3498DB;
+    --teal: #1ABC9C;
+    --bg: #FFF9F0;
+    --card: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== SPLASH ===== */
+  #splash {
+    background: linear-gradient(160deg, #667eea 0%, #764ba2 100%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .splash-emoji {
+    font-size: 100px;
+    animation: bounce 1s infinite alternate;
+    display: block;
+    margin-bottom: 20px;
+  }
+  .splash-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: white;
+    text-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+  }
+  .splash-sub {
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+  .stars-row { font-size: 2rem; margin-bottom: 40px; animation: sparkle 1.5s infinite; }
+  .btn-big {
+    background: var(--sun);
+    color: #333;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    padding: 18px 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #CC9900, 0 12px 20px rgba(0,0,0,0.3);
+    transition: transform 0.1s, box-shadow 0.1s;
+    display: inline-block;
+  }
+  .btn-big:active { transform: translateY(6px); box-shadow: 0 2px 0 #CC9900; }
+
+  /* ===== AVATAR PICKER ===== */
+  #avatar-screen {
+    background: linear-gradient(160deg, #f093fb 0%, #f5576c 100%);
+    align-items: center;
+    padding: 30px 20px;
+  }
+  .avatar-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+  }
+  .avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 400px;
+    width: 100%;
+    margin-bottom: 30px;
+  }
+  .avatar-card {
+    background: white;
+    border-radius: 24px;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+    transition: transform 0.15s;
+    border: 4px solid transparent;
+  }
+  .avatar-card:active { transform: scale(0.92); }
+  .avatar-card.selected { border-color: var(--sun); background: #FFFDE7; }
+  .avatar-card .av-emoji { font-size: 3.5rem; display: block; margin-bottom: 8px; }
+  .avatar-card .av-name { font-family: 'Fredoka One', cursive; font-size: 1rem; color: #555; }
+
+  /* ===== HOME ===== */
+  #home {
+    background: linear-gradient(180deg, #a8edea 0%, #fed6e3 100%);
+    padding-bottom: 20px;
+  }
+  .home-header {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    padding: 20px 20px 30px;
+    border-radius: 0 0 40px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+  }
+  .greeting {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: white;
+  }
+  .greeting span { font-size: 2rem; }
+  .stars-badge {
+    background: var(--sun);
+    color: #333;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    padding: 8px 16px;
+    border-radius: 30px;
+    box-shadow: 0 4px 0 #CC9900;
+  }
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: #555;
+    padding: 20px 20px 10px;
+    text-align: center;
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0 16px 10px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .module-card {
+    border-radius: 28px;
+    padding: 22px 16px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.12), 0 12px 25px rgba(0,0,0,0.08);
+    transition: transform 0.12s;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  .module-card:active { transform: scale(0.94) translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.12); }
+  .module-card .mod-emoji { font-size: 3.2rem; display: block; margin-bottom: 8px; }
+  .module-card .mod-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+  }
+  .mod-abc { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .mod-123 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .mod-colors { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+  .mod-shapes { background: linear-gradient(135deg, #fa709a, #fee140); }
+  .mod-animals { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+  .mod-fruits { background: linear-gradient(135deg, #f77062, #fe5196); }
+  .mod-games { background: linear-gradient(135deg, #667eea, #764ba2); box-shadow: 0 8px 0 rgba(102,126,234,0.4); }
+
+  .games-full {
+    grid-column: 1 / -1;
+  }
+
+  /* ===== LEARN SCREEN ===== */
+  #learn-screen {
+    background: var(--bg);
+  }
+  .learn-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  .back-btn {
+    background: #f0f0f0;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+  }
+  .back-btn:active { transform: scale(0.9); }
+  .learn-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: #444;
+  }
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 20px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .item-card {
+    border-radius: 22px;
+    padding: 16px 8px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+    transition: transform 0.12s;
+    background: white;
+    border: 3px solid #f0f0f0;
+  }
+  .item-card:active { transform: scale(0.9); }
+  .item-card.tapped {
+    animation: itemPop 0.4s ease;
+    border-color: var(--sun);
+  }
+  .item-emoji { font-size: 2.8rem; display: block; margin-bottom: 6px; }
+  .item-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: #555;
+  }
+
+  /* ===== GAME SCREEN ===== */
+  #game-screen {
+    background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+    color: white;
+  }
+  .game-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .back-btn-dark {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: transform 0.1s;
+  }
+  .back-btn-dark:active { transform: scale(0.9); }
+  .game-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: white;
+  }
+  .game-score {
+    margin-left: auto;
+    background: var(--sun);
+    color: #333;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    padding: 8px 16px;
+    border-radius: 30px;
+  }
+
+  /* Games Picker */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 10px 20px 30px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .game-card {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 24px;
+    padding: 22px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.2s;
+    backdrop-filter: blur(5px);
+  }
+  .game-card:active { transform: scale(0.92); background: rgba(255,255,255,0.2); }
+  .game-card .gc-emoji { font-size: 3rem; display: block; margin-bottom: 10px; }
+  .game-card .gc-name { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: white; }
+  .game-card .gc-desc { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+  /* Active Game Area */
+  #game-area {
+    flex: 1;
+    padding: 10px 20px 30px;
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .game-question {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    color: white;
+    margin-bottom: 24px;
+    background: rgba(255,255,255,0.1);
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .choice-btn {
+    background: rgba(255,255,255,0.12);
+    border: 3px solid rgba(255,255,255,0.2);
+    border-radius: 22px;
+    padding: 20px 10px;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: transform 0.12s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .choice-btn span.choice-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: white;
+  }
+  .choice-btn:active { transform: scale(0.92); }
+  .choice-btn.correct { background: rgba(46,204,113,0.5); border-color: #2ECC71; animation: correctPop 0.5s ease; }
+  .choice-btn.wrong { background: rgba(231,76,60,0.5); border-color: #E74C3C; animation: wrongShake 0.4s ease; }
+  .next-btn {
+    display: block;
+    margin: 20px auto 0;
+    background: var(--sun);
+    color: #333;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    padding: 14px 40px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #CC9900;
+    transition: transform 0.1s;
+  }
+  .next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #CC9900; }
+
+  /* ===== REWARD OVERLAY ===== */
+  #reward-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    flex-direction: column;
+  }
+  #reward-overlay.show { display: flex; }
+  .reward-box {
+    background: white;
+    border-radius: 40px;
+    padding: 40px 50px;
+    text-align: center;
+    animation: rewardPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 300px;
+    width: 90%;
+  }
+  .reward-emoji { font-size: 5rem; display: block; animation: bounce 0.5s infinite alternate; }
+  .reward-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: #333;
+    margin: 10px 0;
+  }
+  .reward-sub { font-size: 1rem; color: #888; margin-bottom: 20px; }
+  .confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    animation: confettiFall 2s ease-in forwards;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    height: 12px;
+    margin: 0 20px 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--sun);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+  }
+  @keyframes itemPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  @keyframes correctPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+  @keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  @keyframes rewardPop {
+    from { transform: scale(0) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeIn 0.4s ease forwards; }
+
+  /* ===== COUNTING GAME ===== */
+  .count-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    min-height: 100px;
+  }
+  .count-item { font-size: 2.5rem; animation: bounce 0.5s infinite alternate; }
+  .count-choices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .count-choice {
+    background: rgba(255,255,255,0.12);
+    border: 3px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    padding: 16px 8px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.12s;
+  }
+  .count-choice:active { transform: scale(0.9); }
+  .count-choice.correct { background: rgba(46,204,113,0.5); border-color: #2ECC71; }
+  .count-choice.wrong { background: rgba(231,76,60,0.5); border-color: #E74C3C; }
+
+  /* ===== TRACING / COLORING ===== */
+  .color-palette {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 15px 0;
+  }
+  .color-swatch {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 4px solid transparent;
+    transition: transform 0.1s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  }
+  .color-swatch:active { transform: scale(0.9); }
+  .color-swatch.selected { border-color: white; transform: scale(1.15); }
+  .coloring-canvas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    margin: 10px 0;
+  }
+  .color-cell {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .color-cell:active { transform: scale(0.9); }
+
+  /* Responsive */
+  @media (max-width: 360px) {
+    .items-grid { grid-template-columns: repeat(2, 1fr); }
+    .item-emoji { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SPLASH SCREEN ==================== -->
+<div id="splash" class="screen active">
+  <span class="splash-emoji">🦋</span>
+  <h1 class="splash-title">Anvita's World</h1>
+  <p class="splash-sub">Learn • Play • Grow 🌱</p>
+  <div class="stars-row">⭐ ⭐ ⭐ ⭐ ⭐</div>
+  <button class="btn-big" onclick="showAvatarScreen()">Let's Go! 🚀</button>
+</div>
+
+<!-- ==================== AVATAR SCREEN ==================== -->
+<div id="avatar-screen" class="screen">
+  <h2 class="avatar-title">Who are you today? 🎭</h2>
+  <div class="avatar-grid">
+    <div class="avatar-card" onclick="selectAvatar(this,'🐼','Panda')">
+      <span class="av-emoji">🐼</span>
+      <span class="av-name">Panda</span>
+    </div>
+    <div class="avatar-card" onclick="selectAvatar(this,'🦁','Lion')">
+      <span class="av-emoji">🦁</span>
+      <span class="av-name">Lion</span>
+    </div>
+    <div class="avatar-card" onclick="selectAvatar(this,'🐸','Frog')">
+      <span class="av-emoji">🐸</span>
+      <span class="av-name">Frog</span>
+    </div>
+    <div class="avatar-card" onclick="selectAvatar(this,'🦊','Fox')">
+      <span class="av-emoji">🦊</span>
+      <span class="av-name">Fox</span>
+    </div>
+    <div class="avatar-card" onclick="selectAvatar(this,'🐰','Bunny')">
+      <span class="av-emoji">🐰</span>
+      <span class="av-name">Bunny</span>
+    </div>
+    <div class="avatar-card" onclick="selectAvatar(this,'🦄','Unicorn')">
+      <span class="av-emoji">🦄</span>
+      <span class="av-name">Unicorn</span>
+    </div>
+  </div>
+  <button class="btn-big" id="start-btn" onclick="showHome()" style="opacity:0.4;pointer-events:none;">Start! 🎉</button>
+</div>
+
+<!-- ==================== HOME SCREEN ==================== -->
+<div id="home" class="screen">
+  <div class="home-header">
+    <div>
+      <div style="font-size:0.9rem;color:rgba(255,255,255,0.8);font-weight:700;">Hello,</div>
+      <div class="greeting"><span id="av-display">🦋</span> Superstar!</div>
+    </div>
+    <div class="stars-badge">⭐ <span id="star-count">0</span></div>
+  </div>
+
+  <div class="section-title">🎓 Learn Something New!</div>
+  <div class="modules-grid">
+    <div class="module-card mod-abc" onclick="openLearn('abc')">
+      <span class="mod-emoji">🔤</span>
+      <span class="mod-name">ABC</span>
+    </div>
+    <div class="module-card mod-123" onclick="openLearn('numbers')">
+      <span class="mod-emoji">🔢</span>
+      <span class="mod-name">123</span>
+    </div>
+    <div class="module-card mod-colors" onclick="openLearn('colors')">
+      <span class="mod-emoji">🎨</span>
+      <span class="mod-name">Colors</span>
+    </div>
+    <div class="module-card mod-shapes" onclick="openLearn('shapes')">
+      <span class="mod-emoji">🔷</span>
+      <span class="mod-name">Shapes</span>
+    </div>
+    <div class="module-card mod-animals" onclick="openLearn('animals')">
+      <span class="mod-emoji">🦁</span>
+      <span class="mod-name">Animals</span>
+    </div>
+    <div class="module-card mod-fruits" onclick="openLearn('fruits')">
+      <span class="mod-emoji">🍎</span>
+      <span class="mod-name">Fruits</span>
+    </div>
+    <div class="module-card mod-games games-full" onclick="openGames()">
+      <span class="mod-emoji">🎮</span>
+      <span class="mod-name">Play Games! 🎯</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LEARN SCREEN ==================== -->
+<div id="learn-screen" class="screen">
+  <div class="learn-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <span class="learn-title" id="learn-title">ABC</span>
+  </div>
+  <div class="items-grid" id="items-grid"></div>
+</div>
+
+<!-- ==================== GAME SCREEN ==================== -->
+<div id="game-screen" class="screen">
+  <div class="game-header">
+    <button class="back-btn-dark" id="game-back-btn" onclick="gameBack()">←</button>
+    <span class="game-title" id="game-title">Games</span>
+    <div class="game-score">⭐ <span id="game-score">0</span></div>
+  </div>
+  <div id="game-area"></div>
+</div>
+
+<!-- ==================== REWARD OVERLAY ==================== -->
+<div id="reward-overlay">
+  <div class="confetti-container" id="confetti-container"></div>
+  <div class="reward-box">
+    <span class="reward-emoji" id="reward-emoji">🌟</span>
+    <div class="reward-text" id="reward-text">Amazing!</div>
+    <div class="reward-sub" id="reward-sub">You earned a star!</div>
+    <button class="btn-big" style="font-size:1.3rem;padding:14px 35px;" onclick="closeReward()">Yay! 🎉</button>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const DATA = {
+  abc: [
+    {e:'🍎',l:'A - Apple'},{e:'🐝',l:'B - Bee'},{e:'🐱',l:'C - Cat'},
+    {e:'🐶',l:'D - Dog'},{e:'🐘',l:'E - Elephant'},{e:'🐸',l:'F - Frog'},
+    {e:'🦒',l:'G - Giraffe'},{e:'🏠',l:'H - House'},{e:'🍦',l:'I - Ice cream'},
+    {e:'🎃',l:'J - Jack'},{e:'🪁',l:'K - Kite'},{e:'🦁',l:'L - Lion'},
+    {e:'🌙',l:'M - Moon'},{e:'👃',l:'N - Nose'},{e:'🦉',l:'O - Owl'},
+    {e:'🐧',l:'P - Penguin'},{e:'👑',l:'Q - Queen'},{e:'🐰',l:'R - Rabbit'},
+    {e:'🌞',l:'S - Sun'},{e:'🐯',l:'T - Tiger'},{e:'☂️',l:'U - Umbrella'},
+    {e:'🎻',l:'V - Violin'},{e:'🐋',l:'W - Whale'},{e:'🎹',l:'X - Xylophone'},
+    {e:'🧶',l:'Y - Yarn'},{e:'🦓',l:'Z - Zebra'}
+  ],
+  numbers: [
+    {e:'1️⃣',l:'One 1'},{e:'2️⃣',l:'Two 2'},{e:'3️⃣',l:'Three 3'},
+    {e:'4️⃣',l:'Four 4'},{e:'5️⃣',l:'Five 5'},{e:'6️⃣',l:'Six 6'},
+    {e:'7️⃣',l:'Seven 7'},{e:'8️⃣',l:'Eight 8'},{e:'9️⃣',l:'Nine 9'},
+    {e:'🔟',l:'Ten 10'}
+  ],
+  colors: [
+    {e:'🔴',l:'Red'},{e:'🔵',l:'Blue'},{e:'🟢',l:'Green'},{e:'🟡',l:'Yellow'},
+    {e:'🟠',l:'Orange'},{e:'🟣',l:'Purple'},{e:'🩷',l:'Pink'},{e:'🤍',l:'White'},
+    {e:'🖤',l:'Black'},{e:'🟤',l:'Brown'}
+  ],
+  shapes: [
+    {e:'⭕',l:'Circle'},{e:'🔲',l:'Square'},{e:'🔺',l:'Triangle'},{e:'🔷',l:'Diamond'},
+    {e:'⬛',l:'Rectangle'},{e:'⭐',l:'Star'},{e:'❤️',l:'Heart'},{e:'🔶',l:'Hexagon'}
+  ],
+  animals: [
+    {e:'🐶',l:'Dog'},{e:'🐱',l:'Cat'},{e:'🐮',l:'Cow'},{e:'🐷',l:'Pig'},
+    {e:'🐸',l:'Frog'},{e:'🐵',l:'Monkey'},{e:'🐯',l:'Tiger'},{e:'🦁',l:'Lion'},
+    {e:'🐘',l:'Elephant'},{e:'🦒',l:'Giraffe'},{e:'🐦',l:'Bird'},{e:'🐟',l:'Fish'},
+    {e:'🐢',l:'Turtle'},{e:'🦋',l:'Butterfly'},{e:'🐝',l:'Bee'},{e:'🐺',l:'Wolf'}
+  ],
+  fruits: [
+    {e:'🍎',l:'Apple'},{e:'🍌',l:'Banana'},{e:'🍊',l:'Orange'},{e:'🍇',l:'Grapes'},
+    {e:'🍓',l:'Strawberry'},{e:'🍉',l:'Watermelon'},{e:'🍑',l:'Peach'},{e:'🥭',l:'Mango'},
+    {e:'🍍',l:'Pineapple'},{e:'🍒',l:'Cherry'},{e:'🥝',l:'Kiwi'},{e:'🍋',l:'Lemon'}
+  ]
+};
+
+const TITLES = {abc:'🔤 Alphabet',numbers:'🔢 Numbers',colors:'🎨 Colors',shapes:'🔷 Shapes',animals:'🦁 Animals',fruits:'🍎 Fruits'};
+
+// ==================== STATE ====================
+let stars = parseInt(localStorage.getItem('stars') || '0');
+let avatar = { emoji: '🦋', name: 'Star' };
+let selectedAvatar = null;
+let gameScore = 0;
+let currentQuestion = null;
+let currentGameType = null;
+
+// ==================== AUDIO ====================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ctx;
+function initAudio() { if (!ctx) ctx = new AudioCtx(); }
+
+function playTone(freq, type='sine', dur=0.15, vol=0.3) {
+  try {
+    initAudio();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.start(); o.stop(ctx.currentTime + dur);
+  } catch(e){}
+}
+
+function playTap() { playTone(600,'sine',0.1,0.2); }
+function playSuccess() {
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>playTone(f,'sine',0.2,0.3),i*80));
+}
+function playWrong() { playTone(200,'sawtooth',0.3,0.25); }
+function playStar() {
+  [784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>playTone(f,'sine',0.3,0.4),i*100));
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.85; u.pitch = 1.3; u.volume = 1;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// ==================== SCREENS ====================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showAvatarScreen() {
+  playTap();
+  showScreen('avatar-screen');
+}
+
+function selectAvatar(el, emoji, name) {
+  playTap();
+  document.querySelectorAll('.avatar-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedAvatar = { emoji, name };
+  const btn = document.getElementById('start-btn');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+  speak(name);
+}
+
+function showHome() {
+  if (!selectedAvatar) return;
+  playTap();
+  avatar = selectedAvatar;
+  document.getElementById('av-display').textContent = avatar.emoji;
+  document.getElementById('star-count').textContent = stars;
+  showScreen('home');
+}
+
+function goHome() {
+  playTap();
+  showScreen('home');
+  document.getElementById('star-count').textContent = stars;
+}
+
+// ==================== LEARN MODULE ====================
+function openLearn(type) {
+  playTap();
+  speak(TITLES[type].replace(/[^a-zA-Z\s]/g, ''));
+  document.getElementById('learn-title').textContent = TITLES[type];
+  const grid = document.getElementById('items-grid');
+  grid.innerHTML = '';
+  DATA[type].forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'item-card fade-in';
+    card.style.animationDelay = (i * 0.04) + 's';
+    card.innerHTML = `<span class="item-emoji">${item.e}</span><div class="item-label">${item.l}</div>`;
+    card.onclick = () => tapItem(card, item);
+    grid.appendChild(card);
+  });
+  showScreen('learn-screen');
+}
+
+function tapItem(card, item) {
+  playSuccess();
+  speak(item.l.replace(/[^a-zA-Z\s]/g, '').trim());
+  card.classList.add('tapped');
+  setTimeout(() => card.classList.remove('tapped'), 500);
+  // Give star occasionally
+  if (Math.random() < 0.2) {
+    stars++;
+    localStorage.setItem('stars', stars);
+    setTimeout(() => showReward('⭐', 'Great job!', '+1 Star earned!'), 300);
+  }
+}
+
+// ==================== GAMES ====================
+const GAME_DEFS = [
+  { id: 'identify-animal', name: 'Find the Animal', emoji: '🦁', desc: 'Tap the right animal!' },
+  { id: 'count-items',     name: 'Count & Win',    emoji: '🔢', desc: 'How many are there?' },
+  { id: 'match-color',     name: 'Color Match',    emoji: '🎨', desc: 'Match the right color!' },
+  { id: 'identify-fruit',  name: 'Fruit Hunt',     emoji: '🍎', desc: 'Find the fruit!' },
+  { id: 'color-fill',      name: 'Color Splash',   emoji: '🖌️', desc: 'Paint with colors!' },
+  { id: 'identify-shape',  name: 'Shape Find',     emoji: '🔷', desc: 'Find the shape!' },
+];
+
+function openGames() {
+  playTap();
+  gameScore = 0;
+  document.getElementById('game-score').textContent = gameScore;
+  document.getElementById('game-title').textContent = '🎮 Games';
+  currentGameType = null;
+  const area = document.getElementById('game-area');
+  area.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'games-grid fade-in';
+  GAME_DEFS.forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    card.innerHTML = `<span class="gc-emoji">${g.emoji}</span><div class="gc-name">${g.name}</div><div class="gc-desc">${g.desc}</div>`;
+    card.onclick = () => startGame(g.id, g.name);
+    grid.appendChild(card);
+  });
+  area.appendChild(grid);
+  showScreen('game-screen');
+}
+
+function gameBack() {
+  playTap();
+  if (currentGameType) {
+    // Go back to game picker
+    currentGameType = null;
+    openGames();
+  } else {
+    showScreen('home');
+    document.getElementById('star-count').textContent = stars;
+  }
+}
+
+function startGame(type, name) {
+  playTap();
+  currentGameType = type;
+  document.getElementById('game-title').textContent = name;
+  gameScore = 0;
+  document.getElementById('game-score').textContent = gameScore;
+  if (type === 'color-fill') {
+    renderColorFillGame();
+  } else {
+    renderQuestion(type);
+  }
+}
+
+function getRandomItems(arr, count) {
+  const shuffled = [...arr].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+}
+
+function renderQuestion(type) {
+  const area = document.getElementById('game-area');
+  area.innerHTML = '';
+
+  let pool, questionText, answerIndex;
+
+  if (type === 'count-items') {
+    renderCountGame(area);
+    return;
+  }
+
+  const poolMap = {
+    'identify-animal': DATA.animals,
+    'match-color': DATA.colors,
+    'identify-fruit': DATA.fruits,
+    'identify-shape': DATA.shapes,
+  };
+  pool = poolMap[type] || DATA.animals;
+
+  const items = getRandomItems(pool, 4);
+  const correct = items[Math.floor(Math.random() * 4)];
+
+  const qMap = {
+    'identify-animal': `Find the ${correct.l}!`,
+    'match-color': `Tap ${correct.l}!`,
+    'identify-fruit': `Find ${correct.l}!`,
+    'identify-shape': `Find the ${correct.l}!`,
+  };
+  questionText = qMap[type];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'fade-in';
+
+  const q = document.createElement('div');
+  q.className = 'game-question';
+  q.textContent = questionText;
+  speak(questionText);
+  wrap.appendChild(q);
+
+  const pb = document.createElement('div');
+  pb.className = 'progress-bar-wrap';
+  pb.innerHTML = `<div class="progress-bar-fill" style="width:${Math.min(gameScore*10,100)}%"></div>`;
+  wrap.appendChild(pb);
+
+  const grid = document.createElement('div');
+  grid.className = 'choices-grid';
+
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `${item.e}<span class="choice-label">${item.l}</span>`;
+    btn.onclick = () => handleAnswer(btn, item === correct, grid, type);
+    grid.appendChild(btn);
+  });
+  wrap.appendChild(grid);
+  area.appendChild(wrap);
+}
+
+function renderCountGame(area) {
+  const count = Math.floor(Math.random() * 8) + 1;
+  const animals = ['🐶','🐱','🐸','⭐','🌸','🦋','🍎','🐝'];
+  const emoji = animals[Math.floor(Math.random() * animals.length)];
+
+  const wrap = document.createElement('div');
+  wrap.className = 'fade-in';
+
+  const q = document.createElement('div');
+  q.className = 'game-question';
+  q.textContent = `How many ${emoji} are there?`;
+  speak(`How many are there?`);
+  wrap.appendChild(q);
+
+  const pb = document.createElement('div');
+  pb.className = 'progress-bar-wrap';
+  pb.innerHTML = `<div class="progress-bar-fill" style="width:${Math.min(gameScore*10,100)}%"></div>`;
+  wrap.appendChild(pb);
+
+  const display = document.createElement('div');
+  display.className = 'count-display';
+  for (let i = 0; i < count; i++) {
+    const sp = document.createElement('span');
+    sp.className = 'count-item';
+    sp.style.animationDelay = (i * 0.1) + 's';
+    sp.textContent = emoji;
+    display.appendChild(sp);
+  }
+  wrap.appendChild(display);
+
+  // 4 choices: correct + 3 wrong
+  const choices = new Set([count]);
+  while (choices.size < 4) {
+    let wrong = Math.floor(Math.random() * 10) + 1;
+    if (wrong !== count) choices.add(wrong);
+  }
+  const choiceArr = [...choices].sort(() => Math.random() - 0.5);
+
+  const grid = document.createElement('div');
+  grid.className = 'count-choices';
+  choiceArr.forEach(num => {
+    const btn = document.createElement('div');
+    btn.className = 'count-choice';
+    btn.textContent = num;
+    btn.onclick = () => {
+      initAudio();
+      if (num === count) {
+        btn.classList.add('correct');
+        playSuccess();
+        speak('Correct! ' + count);
+        gameScore++;
+        document.getElementById('game-score').textContent = gameScore;
+        stars++;
+        localStorage.setItem('stars', stars);
+        const btns = grid.querySelectorAll('.count-choice');
+        btns.forEach(b => b.onclick = null);
+        setTimeout(() => {
+          if (gameScore % 3 === 0) {
+            showReward(getRewardEmoji(), getRewardText(), `Score: ${gameScore}!`);
+          } else {
+            renderCountGame(area);
+          }
+        }, 800);
+      } else {
+        btn.classList.add('wrong');
+        playWrong();
+        setTimeout(() => btn.classList.remove('wrong'), 400);
+      }
+    };
+    grid.appendChild(btn);
+  });
+  wrap.appendChild(grid);
+  area.appendChild(wrap);
+}
+
+function handleAnswer(btn, isCorrect, grid, type) {
+  initAudio();
+  const btns = grid.querySelectorAll('.choice-btn');
+  btns.forEach(b => b.onclick = null);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    playSuccess();
+    gameScore++;
+    stars++;
+    localStorage.setItem('stars', stars);
+    document.getElementById('game-score').textContent = gameScore;
+    speak('Correct!');
+    setTimeout(() => {
+      if (gameScore % 3 === 0) {
+        showReward(getRewardEmoji(), getRewardText(), `Score: ${gameScore}! 🎉`);
+      } else {
+        renderQuestion(type);
+      }
+    }, 700);
+  } else {
+    btn.classList.add('wrong');
+    playWrong();
+    speak('Try again!');
+    setTimeout(() => {
+      btn.classList.remove('wrong');
+      btns.forEach(b => {
+        b.onclick = () => handleAnswer(b, b === btn ? false : /* re-check */ false, grid, type);
+      });
+      // Re-enable correct only
+      const area = document.getElementById('game-area');
+      const allBtns = area.querySelectorAll('.choice-btn');
+      // Just re-render after short delay
+    }, 600);
+    setTimeout(() => renderQuestion(type), 1000);
+  }
+}
+
+// ===== COLOR FILL GAME =====
+const COLOR_OPTIONS = [
+  { color: '#FF4444', name: 'Red' },
+  { color: '#3498DB', name: 'Blue' },
+  { color: '#2ECC71', name: 'Green' },
+  { color: '#FFD700', name: 'Yellow' },
+  { color: '#FF8C00', name: 'Orange' },
+  { color: '#9B59B6', name: 'Purple' },
+  { color: '#FF69B4', name: 'Pink' },
+  { color: '#1ABC9C', name: 'Teal' },
+];
+let selectedColor = '#FF4444';
+
+function renderColorFillGame() {
+  const area = document.getElementById('game-area');
+  area.innerHTML = '';
+  selectedColor = COLOR_OPTIONS[0].color;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'fade-in';
+
+  const q = document.createElement('div');
+  q.className = 'game-question';
+  q.textContent = '🖌️ Paint with colors!';
+  speak('Paint with colors!');
+  wrap.appendChild(q);
+
+  // Color palette
+  const palette = document.createElement('div');
+  palette.className = 'color-palette';
+  COLOR_OPTIONS.forEach((c, i) => {
+    const sw = document.createElement('div');
+    sw.className = 'color-swatch' + (i === 0 ? ' selected' : '');
+    sw.style.background = c.color;
+    sw.title = c.name;
+    sw.onclick = () => {
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+      sw.classList.add('selected');
+      selectedColor = c.color;
+      playTap();
+      speak(c.name);
+    };
+    palette.appendChild(sw);
+  });
+  wrap.appendChild(palette);
+
+  // Canvas cells (5x4 grid)
+  const canvas = document.createElement('div');
+  canvas.className = 'coloring-canvas';
+  const emojis = ['🌸','⭐','🐶','🌟','🍎','🦋','🐱','🌈','🐸','🌻','🐰','🦊','🌙','🎈','🌺','💫','🐥','🌊','🍀','🎀'];
+  for (let i = 0; i < 20; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'color-cell';
+    cell.textContent = emojis[i] || '⭐';
+    cell.onclick = () => {
+      cell.style.background = selectedColor;
+      cell.style.borderColor = selectedColor;
+      playTap();
+      gameScore++;
+      document.getElementById('game-score').textContent = gameScore;
+      stars++;
+      localStorage.setItem('stars', stars);
+      if (gameScore % 10 === 0) {
+        showReward('🎨', 'Amazing Artist!', 'Keep painting!');
+      }
+    };
+    canvas.appendChild(cell);
+  }
+  wrap.appendChild(canvas);
+
+  // Reset button
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'next-btn';
+  resetBtn.textContent = '🔄 New Canvas';
+  resetBtn.onclick = () => renderColorFillGame();
+  wrap.appendChild(resetBtn);
+
+  area.appendChild(wrap);
+}
+
+// ==================== REWARDS ====================
+const REWARDS = [
+  { emoji: '🌟', text: 'Superstar!', sub: 'You rock!' },
+  { emoji: '🏆', text: 'Champion!', sub: 'Amazing work!' },
+  { emoji: '🎉', text: 'Woohoo!', sub: 'Keep it up!' },
+  { emoji: '🦋', text: 'Beautiful!', sub: 'So smart!' },
+  { emoji: '🌈', text: 'Brilliant!', sub: 'Fantastic!' },
+  { emoji: '🚀', text: 'Blast off!', sub: 'You are a genius!' },
+];
+
+function getRewardEmoji() { return REWARDS[Math.floor(Math.random()*REWARDS.length)].emoji; }
+function getRewardText() { const r = REWARDS[Math.floor(Math.random()*REWARDS.length)]; return r.text; }
+
+function showReward(emoji, text, sub) {
+  playStar();
+  document.getElementById('reward-emoji').textContent = emoji;
+  document.getElementById('reward-text').textContent = text;
+  document.getElementById('reward-sub').textContent = sub;
+  document.getElementById('reward-overlay').classList.add('show');
+  spawnConfetti();
+  speak(text + '! ' + sub);
+}
+
+function closeReward() {
+  playTap();
+  document.getElementById('reward-overlay').classList.remove('show');
+  document.getElementById('confetti-container').innerHTML = '';
+  document.getElementById('star-count').textContent = stars;
+}
+
+function spawnConfetti() {
+  const container = document.getElementById('confetti-container');
+  container.innerHTML = '';
+  const colors = ['#FFD700','#FF69B4','#3498DB','#2ECC71','#9B59B6','#FF8C00','#FF4444','#1ABC9C'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: -20px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-delay: ${Math.random() * 0.8}s;
+      animation-duration: ${1.5 + Math.random()}s;
+      transform: rotate(${Math.random() * 360}deg);
+      width: ${8 + Math.random() * 10}px;
+      height: ${8 + Math.random() * 10}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+    `;
+    container.appendChild(piece);
+  }
+}
+
+// ==================== INIT ====================
+document.addEventListener('click', () => initAudio(), { once: true });
+document.addEventListener('touchstart', () => initAudio(), { once: true });
+
+// Update stars display on load
+document.getElementById('star-count').textContent = stars;
+</script>
+</body>
+</html>
